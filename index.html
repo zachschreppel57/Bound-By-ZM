@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Author Store — Whispers of the Thorned Crown</title>
+  <meta name="description" content="Author storefront template for selling ebooks. Includes store grid, book pages, sample chapter modal, email signup, and buy buttons."/>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --accent:#b98b6b; /* warm gold */
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+      --radius:18px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg) 0%, #08101a 100%);color:#e6eef6;line-height:1.5}
+    a{color:var(--accent);text-decoration:none}
+    header{padding:28px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#18354a,#1b2c3b);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:12px;align-items:center}
+    .button{background:var(--accent);color:#071018;padding:10px 14px;border-radius:12px;font-weight:600}
+    .container{max-width:1100px;margin:0 auto;padding:22px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:12px}
+    .hero h2{font-size:32px;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+
+    .cover-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .book-cover{width:280px;height:380px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,0.6);font-weight:700;font-size:20px}
+    .book-meta{display:flex;flex-direction:column;gap:6px;align-items:center}
+    .buy-row{display:flex;gap:12px;margin-top:8px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Store grid */
+    .store{margin-top:42px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:14px;box-shadow:0 8px 20px rgba(2,6,23,0.5)}
+    .card .cover-small{height:220px;border-radius:10px;display:flex;align-items:flex-end;padding:12px}
+    .card h3{margin:8px 0 6px}
+    .card p{color:var(--muted);font-size:14px}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:10px;color:var(--muted)}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,6,10,0.7);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:linear-gradient(180deg,#06101a, #0b1620);width:100%;max-width:760px;padding:20px;border-radius:12px}
+    .modal h4{margin:0 0 8px}
+    .modal .sample{max-height:58vh;overflow:auto;color:#dfe9f3;padding-right:8px}
+    .close{background:#13202a;border-radius:10px;padding:6px 8px;border:0;color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:42px;padding:28px 0;color:var(--muted);font-size:14px}
+
+    /* email signup */
+    .signup{display:flex;gap:8px;align-items:center}
+    .signup input{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-width:220px}
+
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      header{padding:12px}
+      .brand h1{font-size:16px}
+      .hero h2{font-size:24px}
+      .book-cover{width:220px;height:300px}
+    }
+
+    /* utility */
+    .small{font-size:13px;color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand container">
+      <div class="logo">WN</div>
+      <div>
+        <h1>Whispers Press</h1>
+        <div class="small">Romantasy & thrillers — ebooks direct</div>
+      </div>
+    </div>
+    <nav class="container">
+      <a href="#books" class="small">Books</a>
+      <a href="#about" class="small">About</a>
+      <a href="#blog" class="small">Blog</a>
+      <a href="#" class="button">Buy Latest</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Whispers of the Thorned Crown</h2>
+        <p class="muted">A romantasy thriller of hidden lineage, forbidden magic, and double betrayals. Two twists — one fate.</p>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+          <a class="button" href="#buy-latest">Buy ebook — $4.99</a>
+          <button class="btn-ghost" onclick="openSample('whispers')">Read sample</button>
+          <div class="small">Formats: EPUB • MOBI • PDF</div>
+        </div>
+
+        <div style="margin-top:18px;padding:16px;background:var(--glass);border-radius:12px;display:flex;gap:14px;align-items:center">
+          <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#0f3b4b,#12303f);display:flex;align-items:center;justify-content:center">★</div>
+          <div>
+            <div style="font-weight:700">Launch special: 20% off for email signups</div>
+            <div class="small">Get a free chapter and lore booklet when you subscribe.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cover-card">
+        <div class="book-cover" style="background:linear-gradient(180deg,#2b1b3a,#3a243f);">
+          <div style="text-align:center;padding:16px;color:#fff">
+            <div style="font-size:18px;font-weight:800">WHISPERS</div>
+            <div style="font-size:12px;margin-top:8px">of the Thorned Crown</div>
+          </div>
+        </div>
+        <div class="book-meta">
+          <div style="font-weight:700">By Your Name</div>
+          <div class="muted">50k words • Romantasy / Thriller</div>
+          <div class="buy-row">
+            <!-- Replace # with your checkout links (Gumroad/Payhip/Stripe) -->
+            <a class="button" href="#buy-latest">Buy EPUB</a>
+            <a class="btn-ghost" href="#">Buy MOBI</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Store / multiple books -->
+    <section id="books" class="store">
+      <h3>All Books</h3>
+      <div class="grid" style="margin-top:12px">
+
+        <!-- Book 1 card -->
+        <article class="card">
+          <div class="cover-small" style="background:linear-gradient(180deg,#2b1b3a,#3a243f);">
+            <div style="padding:12px;color:#fff;font-weight:700">WHISPERS<br><span class="small">of the Thorned Crown</span></div>
+          </div>
+          <h3>Whispers of the Thorned Crown</h3>
+          <p class="muted">A romantasy thriller. Lineage, magic, and two devastating betrayals. ~50k words.</p>
+          <div class="actions">
+            <button class="btn-ghost" onclick="openSample('whispers')">Read sample</button>
+            <!-- Replace href values with real checkout links -->
+            <a class="button" href="#buy-whispers">Buy $4.99</a>
+          </div>
+        </article>
+
+        <!-- Book 2 placeholder -->
+        <article class="card">
+          <div class="cover-small" style="background:linear-gradient(180deg,#243a2f,#1c2f28);">
+            <div style="padding:12px;color:#fff;font-weight:700">NIGHTFALL<br><span class="small">(Coming Soon)</span></div>
+          </div>
+          <h3>Nightfall & the Silver Gate</h3>
+          <p class="muted">Teaser: a city under a silver curse. Subscribe for launch updates and preorders.</p>
+          <div class="actions">
+            <button class="btn-ghost" onclick="alert('Subscribe to get notified when Nightfall launches!')">Notify me</button>
+            <a class="btn-ghost" href="#">Preorder (placeholder)</a>
+          </div>
+        </article>
+
+        <!-- Book 3 placeholder -->
+        <article class="card">
+          <div class="cover-small" style="background:linear-gradient(180deg,#3a2b2b,#2f1c1c);">
+            <div style="padding:12px;color:#fff;font-weight:700">EMBERS<br><span class="small">(Short)</span></div>
+          </div>
+          <h3>Embers of Vanthryn</h3>
+          <p class="muted">A short prequel exploring the Thornkeepers' origin. Free with newsletter signup.</p>
+          <div class="actions">
+            <button class="btn-ghost" onclick="openSample('embers')">Read sample</button>
+            <a class="btn-ghost" href="#">Get free</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- About / author -->
+    <section id="about" style="margin-top:38px;display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+      <div>
+        <h3>About the Author</h3>
+        <p class="muted">Write a short bio here: your background, what inspires you, and why you love romantasy. Readers connect with authenticity — mention writing routine, favorite other authors, or the worldbuilding process.</p>
+
+        <h4 style="margin-top:12px">Why this series?</h4>
+        <p class="muted">Explain the world, the Thornkeepers, and your approach to romance + mystery. This helps SEO and makes readers feel invested.</p>
+      </div>
+
+      <aside style="background:var(--card);padding:14px;border-radius:12px">
+        <div style="font-weight:700">Join the mailing list</div>
+        <div class="small" style="margin:8px 0 12px">Get the free first chapter, lore booklet, and 20% launch discount.</div>
+        <form id="signup" onsubmit="signup(event)">
+          <div class="signup">
+            <input id="email" type="email" placeholder="your@email.com" required />
+            <button class="button" type="submit">Join</button>
+          </div>
+        </form>
+        <div id="signup-msg" class="small" style="margin-top:10px"></div>
+      </aside>
+    </section>
+
+    <!-- Blog teaser -->
+    <section id="blog" style="margin-top:28px">
+      <h3>From the blog</h3>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
+        <article style="background:var(--card);padding:12px;border-radius:10px">
+          <div style="font-weight:700">Worldbuilding: The Thornkeeper Ritual</div>
+          <div class="small muted" style="margin-top:6px">How the ritual shapes politics, belief, and power in Vanthryn.</div>
+        </article>
+        <article style="background:var(--card);padding:12px;border-radius:10px">
+          <div style="font-weight:700">Writing Romance in a Dark City</div>
+          <div class="small muted" style="margin-top:6px">Balancing slow burn and high stakes: tips from the author.</div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="small">© Whispers Press — Your Name • All rights reserved</div>
+        <div class="small">Contact: <a href="mailto:you@example.com">you@example.com</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal for samples -->
+  <div id="modal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h4 id="modal-title">Sample chapter</h4>
+        <button class="close" onclick="closeModal()">Close</button>
+      </div>
+      <div class="sample" id="modal-body">
+        <!-- Sample text populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // SAMPLE CONTENT: Replace with actual excerpt text or load dynamically
+    const samples = {
+      whispers: `CHAPTER ONE\n\nAria had never liked thorns. They felt like the city’s teeth, patient and cold, but now their bite had dulled. The ivy on the west wall sagged like tired arms, and when she leaned close enough she could smell rot where magic used to sing.\n\nThe queen’s letter had been tidy: a summons, gratitude, and a request. "Help us," it said, in the neat hand of a woman who wanted to be loved. Aria folded the paper and hid it in her journal, next to the dried bloom her mother had pinned there years ago.`,
+      embers: `EMBERS (short)\n\nWhen the first Thornkeeper lit the sigil, smoke braided with prayer and the valley learned to sleep. Stories like that made good fireside talk; they did not prepare you for the silence that follows when a sigil fails.`
+    }
+
+    function openSample(id){
+      const body = document.getElementById('modal-body');
+      const title = document.getElementById('modal-title');
+      body.textContent = samples[id] || 'Sample not available.';
+      title.textContent = (id === 'whispers') ? 'Whispers — Chapter 1' : 'Sample';
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal(){document.getElementById('modal').style.display = 'none'}
+
+    // Signup: this demo just shows a message. Replace with API call to Mailchimp/ConvertKit/Sendinblue or a form action.
+    function signup(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      document.getElementById('signup-msg').textContent = `Thanks! ${email} has been added. Check your inbox for the free chapter.`;
+      document.getElementById('signup').reset();
+      // TODO: POST to an email service endpoint here
+    }
+
+    // Simple anchor scroll for buy buttons (in a real site, replace with checkout links)
+    document.querySelectorAll('a[href^="#buy"]').forEach(btn=>{
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        alert('This is a placeholder buy action. Replace the link with your Gumroad/Payhip/Stripe checkout URL.');
+      })
+    })
+  </script>
+</body>
+</html>
